@@ -8,3 +8,7 @@ The CLI downloads code directly from a remote API. If the registry endpoint is c
 
 **Prevention:**
 Always separate commands and arguments when using `execa` or child processes, never use `shell: true` with untrusted input, and place dependency specs after an option separator. Normalize output paths, verify containment with `path.relative`, and reject existing symlink path segments before saving files from external sources.
+## 2026-08-23 - Prevent XSS in Next.js dangerouslySetInnerHTML
+**Vulnerability:** Found `dangerouslySetInnerHTML` rendering dynamically generated HTML (syntax highlighting of user/database-provided code snippets) without sanitization in `ComponentShowcase.tsx`. This is a potential Cross-Site Scripting (XSS) vulnerability.
+**Learning:** Standard `dompurify` can cause Server-Side Rendering (SSR) crashes in Next.js because the `window` object is undefined during the server build step.
+**Prevention:** Always use the `isomorphic-dompurify` package in Next.js (or any SSR React environment) and wrap the HTML string with `DOMPurify.sanitize()` before passing it to `dangerouslySetInnerHTML`.
