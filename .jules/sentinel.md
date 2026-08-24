@@ -8,3 +8,7 @@ The CLI downloads code directly from a remote API. If the registry endpoint is c
 
 **Prevention:**
 Always separate commands and arguments when using `execa` or child processes, never use `shell: true` with untrusted input, and place dependency specs after an option separator. Normalize output paths, verify containment with `path.relative`, and reject existing symlink path segments before saving files from external sources.
+## 2024-05-24 - [Cross-Site Scripting (XSS) via dangerouslySetInnerHTML in ComponentShowcase]
+**Vulnerability:** The `ComponentShowcase` component rendered dynamically generated code strings (like `usageCode` and `codeSnippet`) inside `dangerouslySetInnerHTML`. While it used a simple custom `highlightSyntax` function that escaped `<` and `>`, this approach is brittle and potentially bypassable if complex inputs or other unescaped characters are injected via the component registry API or dynamically constructed usage code.
+**Learning:** Rendering user-controlled or external API-controlled content directly into the DOM using `dangerouslySetInnerHTML` is extremely risky, even with naive custom escaping functions. In SSR frameworks like Next.js, standard DOM-based sanitizers fail during server rendering.
+**Prevention:** Always use a robust, actively maintained HTML sanitizer library. In Next.js/SSR environments, use `isomorphic-dompurify` to safely sanitize HTML content before passing it to `dangerouslySetInnerHTML`, ensuring both client and server-side safety without throwing `window is not defined` errors.
