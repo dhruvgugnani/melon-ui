@@ -17,5 +17,10 @@
     "sync:component": "node scripts/sync-component-source.cjs",
     "test:components": "node scripts/test-component-pages.cjs",
     "validate:registry": "node scripts/validate-registry-sync.cjs"
+  },
+  "dependencies": {
+    "@types/dompurify": "^3.0.5",
+    "dompurify": "^3.4.14",
+    "isomorphic-dompurify": "^3.19.0"
   }
 }
