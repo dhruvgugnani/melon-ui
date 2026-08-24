@@ -1636,6 +1636,21 @@
     ],
     "preview": "/preview/holo-drop-surface.png"
   },
+  "secure-pin-pad": {
+    "name": "SecurePinPad",
+    "type": "registry:ui",
+    "category": "Forms & Inputs",
+    "description": "A highly tactile numeric PIN pad for authentication.",
+    "dependencies": ["framer-motion"],
+    "devDependencies": [],
+    "files": [
+      {
+        "name": "secure-pin-pad.tsx",
+        "path": "components/secure-pin-pad.tsx",
+        "type": "registry:ui"
+      }
+    ]
+  },
   "tactile-zipper-card": {
     "name": "Tactile Zipper Card",
     "description": "A premium interactive card featuring a magnetic draggable zipper that unzips a glassmorphic front cover using dynamic clip paths to reveal a glowing 3D core.",
