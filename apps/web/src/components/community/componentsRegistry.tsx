@@ -83,6 +83,7 @@ export const componentsRegistry: Record<string, React.ComponentType<any>> = {
   HologramProjector: dynamic(() => import('./demos/HologramProjector').then(m => m.HologramProjector), { ssr: false }),
   GyroscopeCore: dynamic(() => import('./demos/GyroscopeCore').then(m => m.GyroscopeCore), { ssr: false }),
   MagneticCard: dynamic(() => import('./demos/MagneticCard').then(m => m.MagneticCard), { ssr: false }),
+  MagneticDropzone: dynamic(() => import("./demos/MagneticDropzone").then((m) => m.MagneticDropzone), { ssr: false }),
   GlowTerminal: dynamic(() => import('./demos/GlowTerminal').then(m => m.GlowTerminal), { ssr: false }),
   VoidNexus: dynamic(() => import('./demos/VoidNexus').then(m => m.VoidNexus), { ssr: false }),
   HoloDropSurface: dynamic(() => import('./demos/HoloDropSurface').then(m => m.HoloDropSurface), { ssr: false }),

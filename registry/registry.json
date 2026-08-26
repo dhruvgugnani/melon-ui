@@ -1678,5 +1678,23 @@
       "Keyboard"
     ],
     "preview": "/preview/precision-slider.png"
+  },
+  "magnetic-dropzone": {
+    "name": "Magnetic Dropzone",
+    "description": "A premium file upload dropzone featuring magnetic cursor tracking and scanning animations on drag over.",
+    "type": "registry:ui",
+    "category": "Inputs",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "devDependencies": [],
+    "files": [
+      {
+        "name": "magnetic-dropzone.tsx",
+        "path": "components/magnetic-dropzone.tsx",
+        "type": "registry:ui"
+      }
+    ]
   }
 }
