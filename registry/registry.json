@@ -1678,5 +1678,22 @@
       "Keyboard"
     ],
     "preview": "/preview/precision-slider.png"
+  },
+  "fluid-task-list": {
+    "name": "FluidTaskList",
+    "type": "registry:ui",
+    "category": "Widgets",
+    "description": "An interactive, kinetic task list that smoothly reorders completed tasks with fluid animations.",
+    "dependencies": [
+      "framer-motion"
+    ],
+    "devDependencies": [],
+    "files": [
+      {
+        "name": "fluid-task-list.tsx",
+        "path": "components/fluid-task-list.tsx",
+        "type": "registry:ui"
+      }
+    ]
   }
 }

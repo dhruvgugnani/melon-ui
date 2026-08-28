@@ -15074,8 +15074,50 @@ export function GlowTerminal({
         control: { type: "color" }
       }
     ]
-  }
-
+  },
+  {
+    id: "fluid-task-list",
+    slug: "fluid-task-list",
+    title: "Fluid Task List",
+    description: "An interactive, kinetic task list that smoothly reorders completed tasks with fluid animations.",
+    category: "Widgets",
+    tags: ["framer-motion", "interactive", "list", "tasks"],
+    cliCommand: "npx @melonui-dev/cli add fluid-task-list",
+    codeSnippet: "\"use client\";\n\nimport * as React from \"react\";\nimport { useState } from \"react\";\nimport { motion, AnimatePresence } from \"framer-motion\";\n\nexport interface Task {\n  id: string;\n  text: string;\n  completed?: boolean;\n}\n\nexport interface FluidTaskListProps extends React.ComponentPropsWithoutRef<\"div\"> {\n  initialTasks?: Task[];\n  accentColor?: string;\n  textColor?: string;\n  completedTextColor?: string;\n  itemBgColor?: string;\n}\n\nconst DEFAULT_TASKS: Task[] = [\n  { id: \"1\", text: \"Finalize quarterly roadmap\", completed: false },\n  { id: \"2\", text: \"Review pull requests\", completed: false },\n  { id: \"3\", text: \"Design system sync\", completed: false },\n  { id: \"4\", text: \"Update documentation\", completed: true },\n];\n\nexport function FluidTaskList({\n  initialTasks = DEFAULT_TASKS,\n  accentColor = \"#7fff5e\",\n  textColor = \"#ffffff\",\n  completedTextColor = \"rgba(255, 255, 255, 0.4)\",\n  itemBgColor = \"rgba(255, 255, 255, 0.03)\",\n  className = \"\",\n  ...props\n}: FluidTaskListProps) {\n  const [tasks, setTasks] = useState<Task[]>(initialTasks);\n\n  const toggleTask = (id: string) => {\n    setTasks((prev) => {\n      const index = prev.findIndex((t) => t.id === id);\n      if (index === -1) return prev;\n      \n      const newTasks = [...prev];\n      newTasks[index] = { ...newTasks[index], completed: !newTasks[index].completed };\n      \n      // Sort tasks: incomplete first, then completed. \n      // Using stable sort approach or just simple partition to maintain order within groups.\n      const incomplete = newTasks.filter((t) => !t.completed);\n      const completed = newTasks.filter((t) => t.completed);\n      \n      return [...incomplete, ...completed];\n    });\n  };\n\n  return (\n    <div className={`w-full max-w-md ${className}`} {...props}>\n      <motion.ul \n        layout \n        className=\"flex flex-col gap-2 p-1\"\n      >\n        <AnimatePresence initial={false}>\n          {tasks.map((task) => (\n            <motion.li\n              key={task.id}\n              layout\n              initial={{ opacity: 0, y: 10, scale: 0.98 }}\n              animate={{ opacity: 1, y: 0, scale: 1 }}\n              exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}\n              transition={{\n                layout: { type: \"spring\", bounce: 0.2, duration: 0.6 },\n                opacity: { duration: 0.2 },\n              }}\n              className=\"group relative flex cursor-pointer items-center gap-4 rounded-xl border border-white/5 p-4 transition-colors\"\n              style={{ backgroundColor: itemBgColor }}\n              onClick={() => toggleTask(task.id)}\n              whileHover={{ scale: 1.01, backgroundColor: \"rgba(255, 255, 255, 0.05)\" }}\n              whileTap={{ scale: 0.98 }}\n            >\n              {/* Checkbox */}\n              <div \n                className=\"relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/20 bg-black/20 shadow-inner transition-colors duration-300\"\n                style={{\n                  borderColor: task.completed ? accentColor : \"rgba(255,255,255,0.2)\",\n                  backgroundColor: task.completed ? `${accentColor}20` : \"rgba(0,0,0,0.2)\",\n                }}\n              >\n                <AnimatePresence>\n                  {task.completed && (\n                    <motion.svg\n                      initial={{ scale: 0, opacity: 0 }}\n                      animate={{ scale: 1, opacity: 1 }}\n                      exit={{ scale: 0, opacity: 0 }}\n                      transition={{ type: \"spring\", stiffness: 400, damping: 25 }}\n                      width=\"12\" \n                      height=\"12\" \n                      viewBox=\"0 0 24 24\" \n                      fill=\"none\" \n                      stroke={accentColor} \n                      strokeWidth=\"3\" \n                      strokeLinecap=\"round\" \n                      strokeLinejoin=\"round\"\n                    >\n                      <polyline points=\"20 6 9 17 4 12\" />\n                    </motion.svg>\n                  )}\n                </AnimatePresence>\n              </div>\n\n              {/* Text */}\n              <div className=\"relative flex-1 overflow-hidden\">\n                <motion.span\n                  layout\n                  className=\"block truncate text-base font-medium transition-colors duration-300\"\n                  style={{ color: task.completed ? completedTextColor : textColor }}\n                >\n                  {task.text}\n                </motion.span>\n                \n                {/* Strikethrough line */}\n                <motion.div\n                  initial={false}\n                  animate={{\n                    width: task.completed ? \"100%\" : \"0%\",\n                    opacity: task.completed ? 1 : 0,\n                  }}\n                  transition={{ duration: 0.3, ease: \"easeOut\" }}\n                  className=\"absolute left-0 top-1/2 h-[2px] -translate-y-1/2 rounded-full\"\n                  style={{ backgroundColor: completedTextColor }}\n                />\n              </div>\n            </motion.li>\n          ))}\n        </AnimatePresence>\n      </motion.ul>\n    </div>\n  );\n}\n",
+    componentPath: "FluidTaskList",
+    props: [
+      {
+        name: "initialTasks",
+        type: "Task[]",
+        defaultValue: `[]`,
+        description: "Initial array of task objects."
+      },
+      {
+        name: "accentColor",
+        type: "string",
+        defaultValue: `"#7fff5e"`,
+        description: "Color for checked state and checkbox ring."
+      },
+      {
+        name: "textColor",
+        type: "string",
+        defaultValue: `"#ffffff"`,
+        description: "Color for incomplete task text."
+      },
+      {
+        name: "completedTextColor",
+        type: "string",
+        defaultValue: `"rgba(255, 255, 255, 0.4)"`,
+        description: "Color for completed task text and strikethrough line."
+      },
+      {
+        name: "itemBgColor",
+        type: "string",
+        defaultValue: `"rgba(255, 255, 255, 0.03)"`,
+        description: "Background color of the task item."
+      }
+    ]
+  },
 ];
 
 // Helper to group components by category
