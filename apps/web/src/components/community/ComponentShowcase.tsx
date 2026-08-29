@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import gsap from "gsap";
+import DOMPurify from "isomorphic-dompurify";
 import { getComponentBySlug } from "@/data/components";
 import { componentsRegistry } from "./componentsRegistry";
 
@@ -92,7 +93,7 @@ function highlightSyntax(code: string): string {
   // Highlight numbers - warm orange
   escaped = escaped.replace(/\b([0-9]+)\b/g, '<span style="color: #ff8c00;">$1</span>');
 
-  return escaped;
+  return DOMPurify.sanitize(escaped);
 }
 
 export function ComponentShowcase({
