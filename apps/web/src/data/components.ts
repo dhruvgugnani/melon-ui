@@ -15075,6 +15075,48 @@ export function GlowTerminal({
       }
     ]
   }
+,
+  {
+    id: "elastic-tab-bar",
+    slug: "elastic-tab-bar",
+    title: "Elastic Tab Bar",
+    description: "A fluid animated tab bar using layoutId for elastic spring transitions.",
+    category: "Navigation",
+    tags: ["framer-motion", "tabs", "interactive", "navigation"],
+    cliCommand: "npx @melonui-dev/cli add elastic-tab-bar",
+    codeSnippet: "\"use client\";\n\nimport * as React from \"react\";\nimport { useState, useId } from \"react\";\nimport { motion } from \"framer-motion\";\n\nexport interface TabItem {\n  id: string;\n  label: string;\n}\n\nexport interface ElasticTabBarProps extends Omit<React.ComponentPropsWithoutRef<\"div\">, \"onChange\"> {\n  tabs?: TabItem[];\n  activeTab?: string;\n  onChange?: (id: string) => void;\n  activeColor?: string;\n  indicatorColor?: string;\n  textColor?: string;\n  hoverColor?: string;\n}\n\nexport function ElasticTabBar({\n  tabs = [\n    { id: \"overview\", label: \"Overview\" },\n    { id: \"analytics\", label: \"Analytics\" },\n    { id: \"reports\", label: \"Reports\" },\n    { id: \"settings\", label: \"Settings\" }\n  ],\n  activeTab: externalActiveTab,\n  onChange,\n  activeColor = \"#ffffff\",\n  indicatorColor = \"#2a2a2a\",\n  textColor = \"#888888\",\n  hoverColor = \"#cccccc\",\n  className = \"\",\n  style,\n  ...props\n}: ElasticTabBarProps) {\n  const [internalActiveTab, setInternalActiveTab] = useState(tabs[0]?.id);\n  const activeTabId = externalActiveTab !== undefined ? externalActiveTab : internalActiveTab;\n  const layoutId = useId();\n\n  const handleTabClick = (id: string) => {\n    if (externalActiveTab === undefined) {\n      setInternalActiveTab(id);\n    }\n    onChange?.(id);\n  };\n\n  return (\n    <div\n      className={`relative inline-flex items-center p-1.5 rounded-full bg-[#0a0a0a] border border-white/10 ${className}`}\n      style={style}\n      role=\"tablist\"\n      {...props}\n    >\n      {tabs.map((tab) => {\n        const isActive = activeTabId === tab.id;\n        \n        return (\n          <button\n            key={tab.id}\n            onClick={() => handleTabClick(tab.id)}\n            className=\"relative px-5 py-2 text-sm font-medium rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white/20\"\n            style={{\n              color: isActive ? activeColor : textColor,\n              transition: \"color 0.2s ease\",\n              WebkitTapHighlightColor: \"transparent\"\n            }}\n            onMouseEnter={(e) => {\n              if (!isActive) {\n                e.currentTarget.style.color = hoverColor;\n              }\n            }}\n            onMouseLeave={(e) => {\n              if (!isActive) {\n                e.currentTarget.style.color = textColor;\n              }\n            }}\n            aria-selected={isActive}\n            role=\"tab\"\n          >\n            <span className=\"relative z-10\">{tab.label}</span>\n            {isActive && (\n              <motion.div\n                layoutId={`indicator-${layoutId}`}\n                className=\"absolute inset-0 rounded-full\"\n                style={{ backgroundColor: indicatorColor }}\n                initial={false}\n                transition={{\n                  type: \"spring\",\n                  stiffness: 400,\n                  damping: 30,\n                  mass: 0.8\n                }}\n              />\n            )}\n          </button>\n        );\n      })}\n    </div>\n  );\n}\n",
+    componentPath: "ElasticTabBar",
+    props: [
+      {
+        name: "activeColor",
+        type: "string",
+        defaultValue: '"#ffffff"',
+        description: "Color of the active tab text.",
+        control: { type: "color" }
+      },
+      {
+        name: "indicatorColor",
+        type: "string",
+        defaultValue: '"#2a2a2a"',
+        description: "Background color of the active tab indicator.",
+        control: { type: "color" }
+      },
+      {
+        name: "textColor",
+        type: "string",
+        defaultValue: '"#888888"',
+        description: "Color of inactive tab text.",
+        control: { type: "color" }
+      },
+      {
+        name: "hoverColor",
+        type: "string",
+        defaultValue: '"#cccccc"',
+        description: "Color of inactive tab text on hover.",
+        control: { type: "color" }
+      }
+    ]
+  }
 
 ];
 

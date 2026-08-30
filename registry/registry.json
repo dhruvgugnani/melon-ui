@@ -1678,5 +1678,22 @@
       "Keyboard"
     ],
     "preview": "/preview/precision-slider.png"
+  },
+  "elastic-tab-bar": {
+    "name": "Elastic Tab Bar",
+    "type": "registry:ui",
+    "category": "Navigation",
+    "description": "A fluid animated tab bar using layoutId for elastic spring transitions.",
+    "dependencies": [
+      "framer-motion"
+    ],
+    "devDependencies": [],
+    "files": [
+      {
+        "name": "elastic-tab-bar.tsx",
+        "path": "components/elastic-tab-bar.tsx",
+        "type": "registry:ui"
+      }
+    ]
   }
 }
